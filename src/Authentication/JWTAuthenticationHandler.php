@@ -34,6 +34,14 @@ class JWTAuthenticationHandler implements AuthenticationHandler
     use Injectable;
 
     /**
+     * Set by the injector (see _config/config.yml). Declared so PHP 8.2 does
+     * not raise a dynamic property deprecation.
+     *
+     * @var JWTAuthenticator|null
+     */
+    public $JWTAuthenticator;
+
+    /**
      * @param HTTPRequest $request
      * @return null|Member
      * @throws OutOfBoundsException
